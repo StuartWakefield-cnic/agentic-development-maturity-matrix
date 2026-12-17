@@ -31,6 +31,7 @@ export default function CriterionItem({ id, item, citations, checked, onToggle }
       />
       <label htmlFor={id}>
         {item.title}
+        {item.action && <small className="crit-action">{item.action}</small>}
         <span className="cites">
           {item.citation.map((key) => (
             <CiteChip key={key} citation={citations[key]} />

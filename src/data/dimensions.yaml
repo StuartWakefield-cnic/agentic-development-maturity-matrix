@@ -1,107 +1,161 @@
 - id: found
   glyph: D1
   name: Delivery foundations & deployment
-  small: The CD bedrock agents stand on — pipeline, trunk, artifacts, release
+  small: 'The CD bedrock agents stand on — pipeline, trunk, artifacts, release'
   levels:
-    - - title: All production code, infrastructure, pipeline definitions and application configuration are in version control.
+    - - id: found-0-0
+        title: 'All production code, infrastructure, pipeline definitions and application configuration are in version control.'
+        action: ''
         citation:
           - mincd
           - doracat
-      - title: Agent-facing assets — context files, rules, prompts, skills and agent configuration — are versioned in the repository alongside the code they govern.
+      - id: found-0-1
+        title: 'Agent-facing assets — context files, rules, prompts, skills and agent configuration — are versioned in the repository alongside the code they govern.'
+        action: ''
         citation:
           - acd
           - claude
-      - title: A single command builds and tests the service locally and in CI; an agent (or new joiner) could run it unaided.
+      - id: found-0-2
+        title: A single command builds and tests the service locally and in CI; an agent (or new joiner) could run it unaided.
+        action: ''
         citation:
           - acdrepo
-      - title: An automated deployment pipeline exists and is the default route to every environment.
+      - id: found-0-3
+        title: An automated deployment pipeline exists and is the default route to every environment.
+        action: ''
         citation:
           - mincd
-    - - title: Work integrates to trunk at least daily; branches live less than a day.
+    - - id: found-1-0
+        title: Work integrates to trunk at least daily; branches live less than a day.
+        action: ''
         citation:
           - tbd
           - doracap
-      - title: 'The pipeline determines releasability: its verdict is final for human- and agent-authored changes alike.'
+      - id: found-1-1
+        title: 'The pipeline determines releasability: its verdict is final for human- and agent-authored changes alike.'
+        action: ''
         citation:
           - mincd
           - acd
-      - title: Artifacts are immutable — built once, promoted through environments unchanged.
+      - id: found-1-2
+        title: 'Artifacts are immutable — built once, promoted through environments unchanged.'
+        action: ''
         citation:
           - mincd
-      - title: Rollback or roll-forward is automated and has been exercised recently, not just documented.
+      - id: found-1-3
+        title: 'Rollback or roll-forward is automated and has been exercised recently, not just documented.'
+        action: ''
         citation:
           - mincd
           - doracat
-    - - title: 'There is a single path to production: no side doors, manual hotfix routes or agent-specific shortcuts.'
+    - - id: found-2-0
+        title: 'There is a single path to production: no side doors, manual hotfix routes or agent-specific shortcuts.'
+        action: ''
         citation:
           - acd
           - mincd
-      - title: The pipeline is deterministic — same inputs, same outputs; flaky steps are treated as defects and fixed.
+      - id: found-2-1
+        title: 'The pipeline is deterministic — same inputs, same outputs; flaky steps are treated as defects and fixed.'
+        action: ''
         citation:
           - acd
-      - title: Feature flags decouple deploy from release, so incomplete work ships dark and batch size stays small.
+      - id: found-2-2
+        title: 'Feature flags decouple deploy from release, so incomplete work ships dark and batch size stays small.'
+        action: ''
         citation:
           - doracat
-      - title: The team deploys on demand, at least daily, in small batches.
+      - id: found-2-3
+        title: 'The team deploys on demand, at least daily, in small batches.'
+        action: ''
         citation:
           - dorametrics
           - doracap
-    - - title: Progressive delivery (canary or blue-green) with automated rollback on health regression is the standard release mode.
+    - - id: found-3-0
+        title: Progressive delivery (canary or blue-green) with automated rollback on health regression is the standard release mode.
+        action: ''
         citation:
           - doracat
           - sre
-      - title: Pipeline feedback stays under ~15 minutes even as agent-accelerated change volume grows — the control loop runs faster than the system it controls.
+      - id: found-3-1
+        title: Pipeline feedback stays under ~15 minutes even as agent-accelerated change volume grows — the control loop runs faster than the system it controls.
+        action: ''
         citation:
           - dora25
-      - title: While the pipeline is red, all feature work stops and agents may only generate changes that restore pipeline health.
+      - id: found-3-2
+        title: 'While the pipeline is red, all feature work stops and agents may only generate changes that restore pipeline health.'
+        action: ''
         citation:
           - acd
           - mincd
 - id: product
   glyph: D2
   name: Product approach & specification
-  small: Intent, user-centricity and the specs that anchor agent work
+  small: 'Intent, user-centricity and the specs that anchor agent work'
   levels:
-    - - title: A problem statement or hypothesis exists before any agent touches code.
+    - - id: product-0-0
+        title: A problem statement or hypothesis exists before any agent touches code.
+        action: ''
         citation:
           - acd
           - acdcontract
-      - title: The team can name the user and the user need for the work in flight; AI effort is pointed at real problems, not demos.
+      - id: product-0-1
+        title: 'The team can name the user and the user need for the work in flight; AI effort is pointed at real problems, not demos.'
+        action: ''
         citation:
           - doracap
           - dora25
-      - title: A shared definition of done includes tests and updated documentation, and applies equally to agent-generated work.
+      - id: product-0-2
+        title: 'A shared definition of done includes tests and updated documentation, and applies equally to agent-generated work.'
+        action: ''
         citation:
           - acd
-    - - title: Features are decomposed into increments deliverable in two days or less before implementation begins.
+    - - id: product-1-0
+        title: Features are decomposed into increments deliverable in two days or less before implementation begins.
+        action: ''
         citation:
           - acd
           - doracap
-      - title: Acceptance criteria are written and agreed before implementation — by human or agent.
+      - id: product-1-1
+        title: Acceptance criteria are written and agreed before implementation — by human or agent.
+        action: ''
         citation:
           - acdcontract
-      - title: 'Agents are used to critique and sharpen specifications: human drafts, agent finds ambiguity and edge cases, human decides.'
+      - id: product-1-2
+        title: 'Agents are used to critique and sharpen specifications: human drafts, agent finds ambiguity and edge cases, human decides.'
+        action: ''
         citation:
           - acdspec
-    - - title: Intended behaviour is captured independently of implementation (e.g. BDD scenarios or executable specs) and versioned with the change.
+    - - id: product-2-0
+        title: Intended behaviour is captured independently of implementation (e.g. BDD scenarios or executable specs) and versioned with the change.
+        action: ''
         citation:
           - acd
           - acdcontract
-      - title: Changes are framed as hypotheses with expected outcomes, and the team checks whether shipped work achieved its purpose.
+      - id: product-2-1
+        title: 'Changes are framed as hypotheses with expected outcomes, and the team checks whether shipped work achieved its purpose.'
+        action: ''
         citation:
           - doracap
           - acdcontract
-      - title: User feedback loops (research, analytics, fast beta cohorts) run at the same cadence as delivery — user-centric focus is a measured practice, not a value statement.
+      - id: product-2-2
+        title: 'User feedback loops (research, analytics, fast beta cohorts) run at the same cadence as delivery — user-centric focus is a measured practice, not a value statement.'
+        action: ''
         citation:
           - doracap
           - dora25
-    - - title: The full agent delivery contract — intent, behaviour, constraints and acceptance criteria — exists as first-class versioned artifacts, and agents may not redefine any artifact's authority.
+    - - id: product-3-0
+        title: 'The full agent delivery contract — intent, behaviour, constraints and acceptance criteria — exists as first-class versioned artifacts, and agents may not redefine any artifact''s authority.'
+        action: ''
         citation:
           - acdcontract
-      - title: 'Specs anchor development with fast feedback: the team works spec-anchored rather than spec-as-source, and specs are updated as implementation teaches.'
+      - id: product-3-1
+        title: 'Specs anchor development with fast feedback: the team works spec-anchored rather than spec-as-source, and specs are updated as implementation teaches.'
+        action: ''
         citation:
           - genai
-      - title: Value stream mapping connects AI-accelerated output to product and organisational outcomes, so local productivity doesn't become downstream chaos.
+      - id: product-3-2
+        title: 'Value stream mapping connects AI-accelerated output to product and organisational outcomes, so local productivity doesn''t become downstream chaos.'
+        action: ''
         citation:
           - dora25
 - id: test
@@ -109,242 +163,360 @@
   name: Testing & code quality
   small: Tests as sensors; review that scales without rubber-stamping
   levels:
-    - - title: Automated tests run in CI on every change, and the suite must pass before merge.
+    - - id: test-0-0
+        title: 'Automated tests run in CI on every change, and the suite must pass before merge.'
+        action: ''
         citation:
           - mincd
           - doracat
-      - title: No AI-generated change merges without a human reading and understanding it — rubber-stamping agent output is treated as a named anti-pattern.
+      - id: test-0-1
+        title: No AI-generated change merges without a human reading and understanding it — rubber-stamping agent output is treated as a named anti-pattern.
+        action: ''
         citation:
           - acd
           - devskills
-      - title: 'The test portfolio follows pyramid intent: mostly fast, isolated unit tests; few slow end-to-end tests.'
+      - id: test-0-2
+        title: 'The test portfolio follows pyramid intent: mostly fast, isolated unit tests; few slow end-to-end tests.'
+        action: ''
         citation:
           - pyramid
-    - - title: 'Agent work is test-first: tests are generated from acceptance criteria before implementation, and a human reviews the tests.'
+    - - id: test-1-0
+        title: 'Agent work is test-first: tests are generated from acceptance criteria before implementation, and a human reviews the tests.'
+        action: ''
         citation:
           - acd
           - acdspec
-      - title: Static analysis, linting and formatting run in the pipeline as computational sensors — enforced, not advisory.
+      - id: test-1-1
+        title: 'Static analysis, linting and formatting run in the pipeline as computational sensors — enforced, not advisory.'
+        action: ''
         citation:
           - harness
-      - title: Coverage is tracked as a signal but never mandated as a target — agents optimising for a coverage number is a known failure mode.
+      - id: test-1-2
+        title: Coverage is tracked as a signal but never mandated as a target — agents optimising for a coverage number is a known failure mode.
+        action: ''
         citation:
           - acd
-    - - title: 'The suite is trusted as a regression sensor: flaky tests are quarantined and fixed within days, and a green build genuinely means releasable.'
+    - - id: test-2-0
+        title: 'The suite is trusted as a regression sensor: flaky tests are quarantined and fixed within days, and a green build genuinely means releasable.'
+        action: ''
         citation:
           - acd
           - mincd
-      - title: Contract tests protect service boundaries, so agent-driven changes can't silently break consumers.
+      - id: test-2-1
+        title: 'Contract tests protect service boundaries, so agent-driven changes can''t silently break consumers.'
+        action: ''
         citation:
           - acd
           - pyramid
-      - title: Test effectiveness is verified — mutation testing or equivalent confirms the tests would actually catch defects, not just execute lines.
+      - id: test-2-2
+        title: 'Test effectiveness is verified — mutation testing or equivalent confirms the tests would actually catch defects, not just execute lines.'
+        action: ''
         citation:
           - genai
           - harness
-    - - title: Expert validation agents (AI reviewers for security, architecture, conventions) run in the pipeline, supplementing — and progressively replacing — interim human review.
+    - - id: test-3-0
+        title: 'Expert validation agents (AI reviewers for security, architecture, conventions) run in the pipeline, supplementing — and progressively replacing — interim human review.'
+        action: ''
         citation:
           - acdenf
-      - title: Consistency between intent, tests and implementation is checked automatically on every change.
+      - id: test-3-1
+        title: 'Consistency between intent, tests and implementation is checked automatically on every change.'
+        action: ''
         citation:
           - acd
           - acdcontract
-      - title: 'Review capacity scales with generation capacity: the team measures review depth and queue time, and change volume never outruns meaningful review.'
+      - id: test-3-2
+        title: 'Review capacity scales with generation capacity: the team measures review depth and queue time, and change volume never outruns meaningful review.'
+        action: ''
         citation:
           - review
           - dora25
 - id: guard
   glyph: D4
   name: Guardrails & security
-  small: Least privilege, sandboxes, injection defence and separation of duties
+  small: 'Least privilege, sandboxes, injection defence and separation of duties'
   levels:
-    - - title: A written, communicated AI usage policy says which tools may be used, on which code and data, under what conditions — and it's revisited as tools change.
+    - - id: guard-0-0
+        title: 'A written, communicated AI usage policy says which tools may be used, on which code and data, under what conditions — and it''s revisited as tools change.'
+        action: ''
         citation:
           - doracap
           - dora25
-      - title: Secrets and credentials never enter prompts, context files or agent-readable config; secret scanning runs in the pipeline.
+      - id: guard-0-1
+        title: 'Secrets and credentials never enter prompts, context files or agent-readable config; secret scanning runs in the pipeline.'
+        action: ''
         citation:
           - owasp
-      - title: Agents act under named, attributable identities — never shared personal credentials.
+      - id: guard-0-2
+        title: 'Agents act under named, attributable identities — never shared personal credentials.'
+        action: ''
         citation:
           - owasp
           - acd
-    - - title: Agents run with least-privilege, allowlisted tool access; risky actions require explicit human approval.
+    - - id: guard-1-0
+        title: 'Agents run with least-privilege, allowlisted tool access; risky actions require explicit human approval.'
+        action: ''
         citation:
           - claude
           - owasp
-      - title: Agent command execution is sandboxed — isolated from production credentials and the developer's broader environment.
+      - id: guard-1-1
+        title: Agent command execution is sandboxed — isolated from production credentials and the developer's broader environment.
+        action: ''
         citation:
           - claude
-      - title: Dependency (SCA) and static security (SAST) scanning gate the pipeline for all changes, human- or agent-authored.
+      - id: guard-1-2
+        title: 'Dependency (SCA) and static security (SAST) scanning gate the pipeline for all changes, human- or agent-authored.'
+        action: ''
         citation:
           - doracat
           - acdroad
-    - - title: 'The lethal trifecta is actively managed: no agent combines private-data access, untrusted content and external communication without gating at least one leg.'
+    - - id: guard-2-0
+        title: 'The lethal trifecta is actively managed: no agent combines private-data access, untrusted content and external communication without gating at least one leg.'
+        action: ''
         citation:
           - trifecta
           - owasp
-      - title: Prompt-injection risk is assessed for every agent that reads untrusted input (web pages, tickets, third-party docs), with mitigations recorded.
+      - id: guard-2-1
+        title: 'Prompt-injection risk is assessed for every agent that reads untrusted input (web pages, tickets, third-party docs), with mitigations recorded.'
+        action: ''
         citation:
           - owasp
-      - title: Security context files and secure-by-default templates steer agent output toward safe configurations from the start.
+      - id: guard-2-2
+        title: Security context files and secure-by-default templates steer agent output toward safe configurations from the start.
+        action: ''
         citation:
           - genai
           - claude
-    - - title: Agents implementing changes cannot promote those changes to production — separation of duties is enforced in the pipeline, not by convention.
+    - - id: guard-3-0
+        title: 'Agents implementing changes cannot promote those changes to production — separation of duties is enforced in the pipeline, not by convention.'
+        action: ''
         citation:
           - acd
-      - title: Every tool, permission and data scope an agent holds is justified, reviewed on a cadence, and revoked when unneeded — excessive agency is audited like access control.
+      - id: guard-3-1
+        title: 'Every tool, permission and data scope an agent holds is justified, reviewed on a cadence, and revoked when unneeded — excessive agency is audited like access control.'
+        action: ''
         citation:
           - owasp
-      - title: Agent workflows are adversarially tested (red-teaming, injection payloads) on a regular cadence, and findings feed the harness.
+      - id: guard-3-2
+        title: 'Agent workflows are adversarially tested (red-teaming, injection payloads) on a regular cadence, and findings feed the harness.'
+        action: ''
         citation:
           - owasp
           - harness
 - id: evals
   glyph: D5
   name: Evals & measurement
-  small: Evidence over vibes — evals, DORA metrics and cost control
+  small: 'Evidence over vibes — evals, DORA metrics and cost control'
   levels:
-    - - title: The team baselines the five DORA metrics — deployment frequency, lead time, change failure rate, recovery time and rework rate — before and while scaling AI use.
+    - - id: evals-0-0
+        title: 'The team baselines the five DORA metrics — deployment frequency, lead time, change failure rate, recovery time and rework rate — before and while scaling AI use.'
+        action: ''
         citation:
           - dorametrics
           - dora25
-      - title: 'AI usage is visible: the team knows which tools are used, by whom, for what kinds of task.'
+      - id: evals-0-1
+        title: 'AI usage is visible: the team knows which tools are used, by whom, for what kinds of task.'
+        action: ''
         citation:
           - dora25
           - so25
-    - - title: 'Prompts, agent configuration, skills and context files are treated as code: versioned, reviewed and changed deliberately.'
+    - - id: evals-1-0
+        title: 'Prompts, agent configuration, skills and context files are treated as code: versioned, reviewed and changed deliberately.'
+        action: ''
         citation:
           - acdeval
           - claude
-      - title: When models, tools or key prompts change, the team runs at least a lightweight before/after check on representative tasks rather than switching on vibes.
+      - id: evals-1-1
+        title: 'When models, tools or key prompts change, the team runs at least a lightweight before/after check on representative tasks rather than switching on vibes.'
+        action: ''
         citation:
           - acdeval
           - metr
-      - title: Token and subscription spend is visible per team and trending is reviewed — unbounded consumption is a named risk.
+      - id: evals-1-2
+        title: Token and subscription spend is visible per team and trending is reviewed — unbounded consumption is a named risk.
+        action: ''
         citation:
           - acdtok
           - owasp
-    - - title: A golden-task eval suite drawn from the team's real work runs whenever the model, harness or key configuration changes, with agreed pass criteria.
+    - - id: evals-2-0
+        title: 'A golden-task eval suite drawn from the team''s real work runs whenever the model, harness or key configuration changes, with agreed pass criteria.'
+        action: ''
         citation:
           - acdeval
-      - title: AI impact is judged on measured outcomes — cycle time, change failure rate, rework — not self-reported speed; the team knows perception and reality can diverge by 30+ points.
+      - id: evals-2-1
+        title: 'AI impact is judged on measured outcomes — cycle time, change failure rate, rework — not self-reported speed; the team knows perception and reality can diverge by 30+ points.'
+        action: ''
         citation:
           - metr
           - dorametrics
-      - title: Rework rate and defect escape trends are watched specifically for AI-accelerated instability.
+      - id: evals-2-2
+        title: Rework rate and defect escape trends are watched specifically for AI-accelerated instability.
+        action: ''
         citation:
           - dora25
           - acdmet
-    - - title: Eval suites are shared at platform level, and regression evals gate harness and agent changes exactly as tests gate code.
+    - - id: evals-3-0
+        title: 'Eval suites are shared at platform level, and regression evals gate harness and agent changes exactly as tests gate code.'
+        action: ''
         citation:
           - acdeval
           - acdenf
-      - title: AI investment is tied to product and organisational outcomes through the value stream, not to output volume or acceptance rates.
+      - id: evals-3-1
+        title: 'AI investment is tied to product and organisational outcomes through the value stream, not to output volume or acceptance rates.'
+        action: ''
         citation:
           - dora25
-      - title: Eval results, incident findings and review data feed a continuous improvement loop for the harness itself.
+      - id: evals-3-2
+        title: 'Eval results, incident findings and review data feed a continuous improvement loop for the harness itself.'
+        action: ''
         citation:
           - harness
           - acdmet
 - id: obs
   glyph: D6
   name: Observability & reliability
-  small: Seeing what agents did, and keeping production honest
+  small: 'Seeing what agents did, and keeping production honest'
   levels:
-    - - title: Production telemetry (logs, metrics, traces) exists for the service, with health checks and alerting.
+    - - id: obs-0-0
+        title: 'Production telemetry (logs, metrics, traces) exists for the service, with health checks and alerting.'
+        action: ''
         citation:
           - sre
           - doracat
-      - title: 'Every production change is traceable: what changed, when, why, and whether a human or an agent authored it.'
+      - id: obs-0-1
+        title: 'Every production change is traceable: what changed, when, why, and whether a human or an agent authored it.'
+        action: ''
         citation:
           - acd
           - mincd
-      - title: There is a documented, practised incident response process.
+      - id: obs-0-2
+        title: 'There is a documented, practised incident response process.'
+        action: ''
         citation:
           - sre
-    - - title: 'Agent sessions are auditable: prompts, tool calls and resulting diffs can be reconstructed after the fact.'
+    - - id: obs-1-0
+        title: 'Agent sessions are auditable: prompts, tool calls and resulting diffs can be reconstructed after the fact.'
+        action: ''
         citation:
           - acd
           - owasp
-      - title: SLIs are defined and the four golden signals — latency, traffic, errors, saturation — are monitored.
+      - id: obs-1-1
+        title: 'SLIs are defined and the four golden signals — latency, traffic, errors, saturation — are monitored.'
+        action: ''
         citation:
           - sre
-      - title: Alerts are actionable and owned; alert fatigue is treated as a defect in the monitoring system.
+      - id: obs-1-2
+        title: Alerts are actionable and owned; alert fatigue is treated as a defect in the monitoring system.
+        action: ''
         citation:
           - sre
-    - - title: SLOs with error budgets govern pace of change — including agent-driven change — and the budget policy is actually enforced.
+    - - id: obs-2-0
+        title: SLOs with error budgets govern pace of change — including agent-driven change — and the budget policy is actually enforced.
+        action: ''
         citation:
           - sre
           - srebudget
-      - title: Blameless post-incident reviews examine the whole sociotechnical system, and lessons update guardrails, harness and evals.
+      - id: obs-2-1
+        title: 'Blameless post-incident reviews examine the whole sociotechnical system, and lessons update guardrails, harness and evals.'
+        action: ''
         citation:
           - sre
           - accelerate
           - harness
-      - title: Most production problems are detected by telemetry before customers report them; recovery typically takes less than a day.
+      - id: obs-2-2
+        title: Most production problems are detected by telemetry before customers report them; recovery typically takes less than a day.
+        action: ''
         citation:
           - dorametrics
           - sre
-    - - title: Provenance metadata follows agent-generated change end-to-end — commit to deploy to runtime — so 'which agent, which session, which spec' is answerable in minutes.
+    - - id: obs-3-0
+        title: 'Provenance metadata follows agent-generated change end-to-end — commit to deploy to runtime — so ''which agent, which session, which spec'' is answerable in minutes.'
+        action: ''
         citation:
           - acd
           - owasp
-      - title: Progressive rollouts halt and roll back automatically on SLO regression, closing the loop between reliability data and release.
+      - id: obs-3-1
+        title: 'Progressive rollouts halt and roll back automatically on SLO regression, closing the loop between reliability data and release.'
+        action: ''
         citation:
           - sre
           - doracat
-      - title: 'Agents use observability too: they read test output, logs and telemetry to verify their own changes before handing over.'
+      - id: obs-3-2
+        title: 'Agents use observability too: they read test output, logs and telemetry to verify their own changes before handing over.'
+        action: ''
         citation:
           - harness
           - claude
 - id: platform
   glyph: D7
-  name: Platform, people & governance
-  small: The paved road, the skills and the culture that make agents safe at scale
+  name: 'Platform, people & governance'
+  small: 'The paved road, the skills and the culture that make agents safe at scale'
   levels:
-    - - title: Leadership's AI stance is clear and communicated — ambiguity about what's allowed is treated as a risk, because clarity creates the psychological safety to experiment.
+    - - id: platform-0-0
+        title: 'Leadership''s AI stance is clear and communicated — ambiguity about what''s allowed is treated as a risk, because clarity creates the psychological safety to experiment.'
+        action: ''
         citation:
           - doracap
-      - title: Developers are supported to build verification and steering skills — reviewing, correcting and directing agents — not just prompting.
+      - id: platform-0-1
+        title: 'Developers are supported to build verification and steering skills — reviewing, correcting and directing agents — not just prompting.'
+        action: ''
         citation:
           - devskills
           - so25
-      - title: People can raise AI-caused failures and near-misses without blame; incidents involving agents are learning material, not career risk.
+      - id: platform-0-2
+        title: 'People can raise AI-caused failures and near-misses without blame; incidents involving agents are learning material, not career risk.'
+        action: ''
         citation:
           - accelerate
           - doracap
-    - - title: A quality internal platform offers a paved road for agent tooling — approved tools, standard pipelines, self-service environments.
+    - - id: platform-1-0
+        title: 'A quality internal platform offers a paved road for agent tooling — approved tools, standard pipelines, self-service environments.'
+        action: ''
         citation:
           - doracap
           - dora25
-      - title: Internal documentation, ADRs and domain knowledge are made AI-accessible, so agents work from your context rather than the internet's.
+      - id: platform-1-1
+        title: 'Internal documentation, ADRs and domain knowledge are made AI-accessible, so agents work from your context rather than the internet''s.'
+        action: ''
         citation:
           - doracap
-      - title: Shared context files and working agreements set consistent expectations for agent behaviour across the team.
+      - id: platform-1-2
+        title: Shared context files and working agreements set consistent expectations for agent behaviour across the team.
+        action: ''
         citation:
           - claude
           - acd
-    - - title: 'Harness engineering is a deliberate practice: guides and sensors are curated, owned and improved, not accumulated by accident.'
+    - - id: platform-2-0
+        title: 'Harness engineering is a deliberate practice: guides and sensors are curated, owned and improved, not accumulated by accident.'
+        action: ''
         citation:
           - harness
-      - title: The team's data ecosystem is healthy — quality, access and unification are actively worked on, because data quality caps AI value.
+      - id: platform-2-1
+        title: 'The team''s data ecosystem is healthy — quality, access and unification are actively worked on, because data quality caps AI value.'
+        action: ''
         citation:
           - doracap
-      - title: Time for harness, eval and guardrail improvement is budgeted in normal delivery, and a community of practice shares prompts, skills and lessons across teams.
+      - id: platform-2-2
+        title: 'Time for harness, eval and guardrail improvement is budgeted in normal delivery, and a community of practice shares prompts, skills and lessons across teams.'
+        action: ''
         citation:
           - doracap
           - acdroad
-    - - title: Harness templates, expert agents and eval suites are shared organisation-wide with a feedback loop from consuming teams.
+    - - id: platform-3-0
+        title: 'Harness templates, expert agents and eval suites are shared organisation-wide with a feedback loop from consuming teams.'
+        action: ''
         citation:
           - harness
           - acdeval
-      - title: There is a governed inventory of agents in use — each with an owner, purpose, permission scope and cost budget.
+      - id: platform-3-1
+        title: 'There is a governed inventory of agents in use — each with an owner, purpose, permission scope and cost budget.'
+        action: ''
         citation:
           - owasp
           - acd
-      - title: The team periodically re-assesses its constraint profile (this matrix or DORA's team profiles) and commits to one improvement at a time.
+      - id: platform-3-2
+        title: The team periodically re-assesses its constraint profile (this matrix or DORA's team profiles) and commits to one improvement at a time.
+        action: ''
         citation:
           - dora25
           - doracat

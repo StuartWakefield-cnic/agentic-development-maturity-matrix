@@ -9,7 +9,9 @@ export interface Citation {
 export type Citations = Record<string, Citation>;
 
 export interface Criterion {
+  id: string;
   title: string;
+  action: string;
   citation: string[];
 }
 
@@ -43,6 +45,7 @@ export interface BlockingItem extends Criterion {
 
 export interface SummaryLevelItem {
   text: string;
+  action: string;
   done: boolean;
 }
 

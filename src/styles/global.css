@@ -152,7 +152,9 @@ table.model td{color:var(--ink-soft)}
 .crit input{margin-top:4px;width:17px;height:17px;accent-color:var(--blue);flex:none;cursor:pointer}
 .crit label{font-size:.9rem;cursor:pointer;color:var(--ink-soft)}
 .crit input:checked + label{color:var(--ink)}
+.crit-action{display:block;font-family:var(--sans);font-weight:400;font-size:.78rem;color:var(--ink-faint);margin-top:2px}
 .cites{display:inline}
+.path-action{font-weight:400;color:var(--ink-faint)}
 .cite{display:inline-block;font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--ink-soft);background:var(--line);border-radius:4px;padding:0 5px;margin-left:5px;vertical-align:2px;text-decoration:none;position:relative}
 .cite:hover{background:var(--ink-soft);color:#fff}
 .cite .tip{display:none;position:absolute;bottom:130%;left:50%;transform:translateX(-50%);width:280px;background:var(--ink);color:#EDF2F0;font-family:var(--sans);font-weight:400;font-size:.76rem;line-height:1.5;padding:10px 12px;border-radius:8px;z-index:40;box-shadow:0 8px 24px rgba(1,14,40,.25)}

@@ -27,10 +27,7 @@ export default function Dimension({
   onToggleOpen,
 }: DimensionProps) {
   const total = dim.levels.flat().length;
-  const done = dim.levels.reduce(
-    (a, items, li) => a + items.filter((_, ii) => checked[itemId(dim.id, li, ii)]).length,
-    0
-  );
+  const done = dim.levels.reduce((a, items) => a + items.filter((it) => checked[itemId(it)]).length, 0);
 
   return (
     <div className={`dim${isOpen ? " open" : ""}`} id={`dim-${dim.id}`}>
@@ -67,8 +64,8 @@ export default function Dimension({
                   {score.per[li].done}/{score.per[li].total}
                 </span>
               </div>
-              {items.map((it, ii) => {
-                const id = itemId(dim.id, li, ii);
+              {items.map((it) => {
+                const id = itemId(it);
                 return (
                   <CriterionItem
                     key={id}

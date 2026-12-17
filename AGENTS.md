@@ -41,7 +41,10 @@ considering a change done. Pushing to `main` builds and deploys automatically vi
 criteria, and the citation sources. Gatsby's bundled `yaml-loader` lets these be imported directly
 (`import dimensions from "../data/dimensions.yaml"`); the shapes are declared in `gatsby-env.d.ts` and mirrored
 in `src/types/domain.ts`. Adding or editing assessment content should almost always mean editing YAML, not TSX.
-Each criterion's `citation` field is a list of keys into `citations.yaml`.
+Each criterion is `{ id, title, action, citation }`: `id` is a stable, never-reused key (existing criteria keep
+their old positional-format id, e.g. `found-0-0`, so localStorage progress survives content changes — never
+change an existing criterion's `id`), `title` is the checklist question, `action` is the concrete "what to do"
+text shown alongside blocking items, and `citation` is a list of keys into `citations.yaml`.
 
 **Data flow is single-hook, single-page.** `src/hooks/useMaturityState.ts` is the one stateful hook: it loads the
 YAML data, persists ticked criteria (`Checked`, a `Record<string, boolean>`) to `localStorage` under
@@ -74,3 +77,13 @@ tokens (colors, radii, breakpoints) defined at the top of the file — no CSS-in
 **Site is served under a path prefix**: `gatsby-config.ts` sets `pathPrefix: "/agentic-development-maturity-matrix"`
 and the build uses `--prefix-paths`. Any internal links to static assets must go through Gatsby's `withPrefix()`
 (see the favicon links in `src/pages/index.tsx`) rather than being hardcoded absolute paths.
+
+## Content research pipeline
+
+`.claude/agents/`, `.claude/workflows/maturity-research-pipeline.js` and `.claude/skills/` implement an
+adversarial multi-agent pipeline that researches current agentic-development practice, verifies and
+counter-checks claims, and drafts new cited criteria for one dimension at a time. Run it with
+`/research-dimension <dimension-id>`; it only ever writes a reviewable draft under `.claude/workflows/output/`
+— never to `src/data/*.yaml` directly, and it never commits. `/citation-audit` re-verifies existing citations for
+link rot/staleness; `/facilitation-dry-run` checks whether the currently shipped content still fits a live
+30-minute retro. See the agent definitions in `.claude/agents/` for the full roster and guardrails.

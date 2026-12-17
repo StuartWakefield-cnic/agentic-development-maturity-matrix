@@ -25,9 +25,12 @@ export default function PathwaySection({ dimensions, levelNames, scores, checked
       <Container>
         <SectionHeading eyebrow="Improvement pathway" title="Your next steps">
           <p className="lede">
-            Don't try to fix everything. DORA's guidance — echoed by the MinimumCD migration playbook — is to gather
+            Commit to improvement: DORA's guidance — echoed by the MinimumCD migration playbook — is to gather
             the whole team, find the most significant constraint, commit to one improvement, do the work, then
-            re-assess. The pathway below lists exactly what stands between you and the next gate in each dimension,
+            re-assess.
+          </p>
+          <p>
+            The pathway below lists exactly what stands between you and the next gate in each dimension,
             weakest first. Remember Agentic CD's sequencing: quality tools, clear requirements and hardened
             guardrails come <em>before</em> accelerating with AI coding — adding agents to a broken system doesn't
             make it faster, it makes the dysfunction louder.
@@ -50,7 +53,7 @@ export default function PathwaySection({ dimensions, levelNames, scores, checked
                 const nl = x.sc.attained;
                 const missing = x.d.levels[nl]
                   .map((it, ii) => ({ it, ii }))
-                  .filter((o) => !checked[itemId(x.d.id, nl, o.ii)]);
+                  .filter((o) => !checked[itemId(o.it)]);
                 return (
                   <Card
                     key={x.d.id}
@@ -66,7 +69,10 @@ export default function PathwaySection({ dimensions, levelNames, scores, checked
                     </h3>
                     <ul>
                       {missing.map((m) => (
-                        <li key={m.ii}>{m.it.title}</li>
+                        <li key={m.ii}>
+                          {m.it.title}
+                          {m.it.action && <span className="path-action"> — {m.it.action}</span>}
+                        </li>
                       ))}
                     </ul>
                   </Card>

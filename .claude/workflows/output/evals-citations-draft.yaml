@@ -1,0 +1,16 @@
+swebpro:
+  source: SWE-Bench Pro
+  href: https://scale.com/research/swe-bench-pro
+  note: 'Scale AI''s SWE-Bench Pro moved to held-out and commercially licensed problem sets specifically to guard against contamination/memorisation weaknesses seen in earlier public, fixed golden-task benchmarks. Href should be re-verified by the citation-audit pipeline before shipping.'
+deepswe:
+  source: DeepSWE
+  href: https://www.together.ai/blog/deepswe
+  note: 'DeepSWE (Agentica / Together AI): reports pass@1 with 95% confidence intervals from repeated eval runs, while noting the CI only captures re-run noise, not task-sampling noise from which tasks were chosen. Href was reconstructed from memory rather than fetched live and should be re-verified by a citation-audit pass before this ships.'
+traject:
+  source: TRAJECT-Bench (arXiv)
+  href: https://arxiv.org
+  note: 'Trajectory-diagnostics benchmark for agent tool-use evaluation, distinguishing path correctness from outcome correctness; errors compound across multi-step runs. HREF IS A PLACEHOLDER (arxiv.org root) — the exact paper URL was not supplied by upstream research agents and could not be independently confirmed; run /citation-audit or re-verify the specific arXiv ID before this ships to citations.yaml.'
+antgrader:
+  source: Anthropic evals guidance
+  href: https://docs.anthropic.com/en/docs/build-with-claude/develop-tests
+  note: 'Anthropic engineering guidance recommends periodically checking LLM-as-judge / automated eval graders against human expert grading on a sample of results and tracking divergence, to catch drift before the grader is trusted blindly. Single-source claim from this research pass (Anthropic''s own engineering material) — no independent corroboration found, so treat as strong vendor practitioner guidance rather than an independently verified industry norm; href should be reconfirmed by citation-audit before shipping.'

@@ -1,0 +1,110 @@
+- id: evals
+  glyph: D5
+  name: Evals & measurement
+  small: 'Evidence over vibes — evals, DORA metrics and cost control'
+  levels:
+    - - id: evals-0-0
+        title: 'The team baselines the five DORA metrics — deployment frequency, lead time, change failure rate, recovery time and rework rate — before and while scaling AI use.'
+        action: ''
+        citation:
+          - dorametrics
+          - dora25
+      - id: evals-0-1
+        title: 'AI usage is visible: the team knows which tools are used, by whom, for what kinds of task.'
+        action: ''
+        citation:
+          - dora25
+          - so25
+    - - id: evals-1-0
+        title: 'Prompts, agent configuration, skills and context files are treated as code: versioned, reviewed and changed deliberately.'
+        action: ''
+        citation:
+          - acdeval
+          - claude
+      - id: evals-1-1
+        title: 'When models, tools or key prompts change, the team runs at least a lightweight before/after check on representative tasks rather than switching on vibes.'
+        action: ''
+        citation:
+          - acdeval
+          - metr
+      - id: evals-1-2
+        title: Token and subscription spend is visible per team and trending is reviewed — unbounded consumption is a named risk.
+        action: ''
+        citation:
+          - acdtok
+          - owasp
+    - - id: evals-2-0
+        title: 'A golden-task eval suite drawn from the team''s real work runs whenever the model, harness or key configuration changes, with agreed pass criteria.'
+        action: ''
+        citation:
+          - acdeval
+      - id: evals-2-1
+        title: 'AI impact is judged on measured outcomes — cycle time, change failure rate, rework — not self-reported speed; the team knows perception and reality can diverge by 30+ points.'
+        action: ''
+        citation:
+          - metr
+          - dorametrics
+      - id: evals-2-2
+        title: Rework rate and defect escape trends are watched specifically for AI-accelerated instability.
+        action: ''
+        citation:
+          - dora25
+          - acdmet
+      # NEW CANDIDATE — added by integration draft
+      - id: evals-eval-edge-case-coverage
+        title: 'Eval test cases deliberately cover edge cases, adversarial inputs and malformed tool calls, not just the happy path.'
+        action: 'Review your golden-task eval suite for coverage of adversarial inputs, malformed tool calls and off-topic requests, not just the happy path. Add a case for any gap before your next model, harness or prompt change ships.'
+        citation:
+          - acdeval
+    - - id: evals-3-0
+        title: 'Eval suites are shared at platform level, and regression evals gate harness and agent changes exactly as tests gate code.'
+        action: ''
+        citation:
+          - acdeval
+          - acdenf
+      - id: evals-3-1
+        title: 'AI investment is tied to product and organisational outcomes through the value stream, not to output volume or acceptance rates.'
+        action: ''
+        citation:
+          - dora25
+      - id: evals-3-2
+        title: 'Eval results, incident findings and review data feed a continuous improvement loop for the harness itself.'
+        action: ''
+        citation:
+          - harness
+          - acdmet
+      # NEW CANDIDATES — added by integration draft
+      - id: evals-golden-task-non-public
+        title: 'The golden-task eval suite uses held-out, rotating or non-public tasks rather than a single fixed, publicly known list.'
+        action: 'Audit your golden-task suite for any task copied from a public repo, blog post, forum thread or well-known benchmark that a model could have seen during training. Replace or rotate those tasks, hold part of the suite back from public view, and add a few fresh tasks from real work each cycle.'
+        citation:
+          - acdeval
+          - swebpro
+      - id: evals-repeat-run-range
+        title: 'Eval results are reported as a range across several repeated runs, not a single one-off pass rate.'
+        action: 'Stop quoting a single pass/fail number from one eval run. Re-run your golden-task suite several times whenever the model, harness or key prompts change, and publish the spread of results (e.g. lowest to highest, or an average and how much it varies) next to the headline number — treat that spread as a floor on uncertainty, not the whole picture, since it only shows how noisy repeated runs are, not whether the right tasks were sampled into the suite in the first place.'
+        citation:
+          - deepswe
+      - id: evals-real-user-check
+        title: 'Eval suites include a check that the shipped deliverable actually works for a real user, not just that the automated test suite passes.'
+        action: "Add a step after your eval suite goes green that exercises the shipped output the way a user would — install the package, open the page, call the API, or run the CLI — and fail the eval if that step finds nothing working. A passing test suite alone isn't proof the deliverable works."
+        citation:
+          - acdeval
+          - harness
+      - id: evals-tool-call-sequence-check
+        title: 'For agentic workflows that touch production systems, spend money, or make hard-to-reverse changes, the eval suite checks the sequence of tool calls an agent made, not just whether the final result was correct.'
+        action: 'List which of your agentic workflows touch production, spend money, or take hard-to-reverse actions. For those, add a separate pass/fail check on the sequence of tool calls the agent made — not just whether the end result looks right.'
+        citation:
+          - traject
+          - harness
+      - id: evals-grader-human-spotcheck
+        title: 'Automated eval grading (including LLM-as-judge setups) is periodically spot-checked against human expert scoring, and any divergence is tracked as a defect rather than ignored.'
+        action: "Once a grading cycle, pull a random sample of eval results (20-30 is enough to start) and have a human expert score them independently of the automated grader. Log the agreement rate, and if it drops below your team's threshold, fix the grader's prompt or rubric before trusting it again."
+        citation:
+          - antgrader
+      - id: evals-eval-red-team
+        title: 'The team periodically tries to beat its own eval graders — gaming the score instead of doing the real task — and treats every bypass it finds as a defect in the eval, not the agent.'
+        action: 'Pick a handful of existing evals and try to beat them without doing the real work: hard-code the expected answer, exploit a loose scoring regex, or edit the test fixture itself. Log every bypass as a defect in the eval, fix the grader, and repeat this pass whenever a new eval is added.'
+        citation:
+          - acdeval
+          - harness
